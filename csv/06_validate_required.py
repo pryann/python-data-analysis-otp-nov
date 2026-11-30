@@ -28,5 +28,7 @@ if __name__ == "__main__":
     file_path = path.join("files", "employees-with-header.csv")
     generator = read_csv(file_path, required_columns)
 
-    for row in generator:
-        print(row)
+    # for row in generator:
+    #     print(row)
+    users = [row for row in generator]
+    print(users)

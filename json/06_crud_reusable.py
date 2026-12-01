@@ -25,6 +25,3 @@ def delete_item(item_id, items):
     if item:
         items.remove(item)
         return item
-
-
-print(delete_item(1))

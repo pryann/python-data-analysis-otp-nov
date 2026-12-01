@@ -1,6 +1,19 @@
 from os import path
+from turtle import shearfactor
 
 import openpyxl
+
+
+def write_xlsx(file_path, data):
+    if not data:
+        return
+    wb = openpyxl.Workbook()
+    sheet = wb.active
+    #  ha kell a header info is bel akkor:
+    sheet.append(list(data[0].keys()))
+    for row in data:
+        sheet.append(list(row.values()))
+    wb.save(file_path)
 
 
 if __name__ == "__main__":
@@ -26,3 +39,4 @@ if __name__ == "__main__":
     ]
 
     filename = path.join("files", "backup-2.xlsx")
+    write_xlsx(filename, rows)

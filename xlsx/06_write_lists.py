@@ -3,6 +3,14 @@ from os import path
 import openpyxl
 
 
+def write_xlsx(file_path, headers, rows):
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.append(headers)
+    for row in rows:
+        sheet.append(row)
+    workbook.save(file_path)
+
 
 if __name__ == "__main__":
     headers = [
@@ -21,3 +29,5 @@ if __name__ == "__main__":
     ]
 
     filename = path.join("files", "backup.xlsx")
+    write_xlsx(filename, headers, rows)
+    print("Write is ready")

@@ -1,5 +1,4 @@
 from collections import Counter
-from itertools import count
 from os import path
 
 from matplotlib import pyplot as plt
